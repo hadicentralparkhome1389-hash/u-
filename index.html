@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ULTRON AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at center, #17202a 0%, #05070a 45%, #000 100%);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Background circles */
+
+        .ring {
+            position: absolute;
+            border: 1px solid rgba(0, 220, 255, 0.15);
+            border-radius: 50%;
+            animation: rotate 15s linear infinite;
+        }
+
+        .ring1 {
+            width: 600px;
+            height: 600px;
+        }
+
+        .ring2 {
+            width: 450px;
+            height: 450px;
+            animation-direction: reverse;
+            animation-duration: 10s;
+        }
+
+        .ring3 {
+            width: 300px;
+            height: 300px;
+            animation-duration: 6s;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Title */
+
+        .title {
+            position: absolute;
+            top: 45px;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .title h1 {
+            font-size: 48px;
+            letter-spacing: 12px;
+            color: #00d9ff;
+            text-shadow:
+                0 0 10px #00d9ff,
+                0 0 30px #00d9ff;
+        }
+
+        .title p {
+            margin-top: 8px;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: #8ca6b3;
+        }
+
+        /* Core */
+
+        .core {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 10;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle,
+                    #ffffff 0%,
+                    #65efff 8%,
+                    #00cfff 20%,
+                    #006b86 38%,
+                    #031017 60%,
+                    #000 70%);
+
+            box-shadow:
+                0 0 20px #00d9ff,
+                0 0 60px #00d9ff,
+                0 0 120px rgba(0, 217, 255, 0.45);
+
+            animation: pulse 2s infinite;
+        }
+
+        .core::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 217, 255, 0.4);
+            animation: coreRotate 4s linear infinite;
+        }
+
+        .core::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 1px dashed rgba(0, 217, 255, 0.35);
+            animation: coreRotate 8s linear infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        @keyframes coreRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .core-text {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #00161c;
+            text-shadow: 0 0 5px white;
+        }
+
+        /* Status */
+
+        .status {
+            margin-top: 80px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        #status {
+            color: #00d9ff;
+            font-size: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        #heard {
+            margin-top: 15px;
+            color: #b5cbd4;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* Button */
+
+        .mic-button {
+            margin-top: 25px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #00d9ff;
+            background: rgba(0, 217, 255, 0.08);
+            color: #00d9ff;
+            font-size: 28px;
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px #00d9ff,
+                inset 0 0 15px rgba(0, 217, 255, 0.2);
+
+            transition: 0.3s;
+        }
+
+        .mic-button:hover {
+            transform: scale(1.1);
+            background: rgba(0, 217, 255, 0.2);
+        }
+
+        .mic-button.listening {
+            background: #00d9ff;
+            color: #001014;
+            box-shadow:
+                0 0 30px #00d9ff,
+                0 0 70px #00d9ff;
+            animation: listening 0.8s infinite alternate;
+        }
+
+        @keyframes listening {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.12);
+            }
+        }
+
+        /* Commands */
+
+        .commands {
+            position: absolute;
+            bottom: 35px;
+            width: 90%;
+            max-width: 700px;
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .command {
+            padding: 8px 14px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 20px;
+            color: #7ec6d4;
+            font-size: 11px;
+            background: rgba(0, 217, 255, 0.04);
+        }
+
+        @media(max-width: 600px) {
+
+            .title h1 {
+                font-size: 32px;
+                letter-spacing: 7px;
+            }
+
+            .core {
+                width: 150px;
+                height: 150px;
+            }
+
+            .ring1 {
+                width: 400px;
+                height: 400px;
+            }
+
+            .ring2 {
+                width: 300px;
+                height: 300px;
+            }
+
+            .ring3 {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="ring ring1"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring3"></div>
+
+    <div class="title">
+        <h1>ULTRON</h1>
+        <p>VOICE INTELLIGENCE SYSTEM</p>
+    </div>
+
+    <div class="core">
+        <div class="core-text">ONLINE</div>
+    </div>
+
+    <div class="status">
+        <div id="status">SYSTEM READY</div>
+        <div id="heard">Press the microphone and speak</div>
+
+        <button class="mic-button" id="micButton">
+            🎙
+        </button>
+    </div>
+
+    <div class="commands">
+        <div class="command">"Hello Ultron"</div>
+        <div class="command">"What time is it?"</div>
+        <div class="command">"Open Google"</div>
+        <div class="command">"Search YouTube"</div>
+        <div class="command">"Go back"</div>
+    </div>
+
+</div>
+
+
+<script>
+
+    const micButton = document.getElementById("micButton");
+    const statusText = document.getElementById("status");
+    const heardText = document.getElementById("heard");
+
+    /*
+        Browser Speech Recognition
+    */
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    let recognition;
+
+    if (SpeechRecognition) {
+
+        recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = function () {
+
+            micButton.classList.add("listening");
+
+            statusText.textContent = "LISTENING...";
+
+            heardText.textContent =
+                "Ultron is listening";
+        };
+
+        recognition.onresult = function (event) {
+
+            const command =
+                event.results[0][0].transcript;
+
+            heardText.textContent =
+                '"' + command + '"';
+
+            processCommand(command);
+        };
+
+        recognition.onerror = function () {
+
+            statusText.textContent =
+                "VOICE ERROR";
+
+            micButton.classList.remove("listening");
+        };
+
+        recognition.onend = function () {
+
+            micButton.classList.remove("listening");
+
+            if (statusText.textContent === "LISTENING...") {
+                statusText.textContent =
+                    "SYSTEM READY";
+            }
+        };
+
+    } else {
+
+        statusText.textContent =
+            "BROWSER NOT SUPPORTED";
+    }
+
+
+    /*
+        Microphone button
+    */
+
+    micButton.addEventListener("click", function () {
+
+        if (!recognition) return;
+
+        try {
+
+            recognition.start();
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    });
+
+
+    /*
+        Text To Speech
+    */
+
+    function speak(text) {
+
+        window.speechSynthesis.cancel();
+
+        const voice =
+            new SpeechSynthesisUtterance(text);
+
+        voice.rate = 0.95;
+        voice.pitch = 0.8;
+        voice.volume = 1;
+
+        window.speechSynthesis.speak(voice);
+
+    }
+
+
+    /*
+        Command Engine
+    */
+
+    function processCommand(command) {
+
+        const cmd = command.toLowerCase();
+
+        statusText.textContent =
+            "PROCESSING...";
+
+
+        /* Greeting */
+
+        if (
+            cmd.includes("hello") ||
+            cmd.includes("hi ultron") ||
+            cmd.includes("hey ultron")
+        ) {
+
+            speak("Hello. I am Ultron. How can I help you?");
+
+        }
+
+
+        /* Time */
+
+        else if (
+            cmd.includes("time")
+        ) {
+
+            const now = new Date();
+
+            const time =
+                now.toLocaleTimeString();
+
+            speak("The current time is " + time);
+
+        }
+
+
+        /* Date */
+
+        else if (
+            cmd.includes("date") ||
+            cmd.includes("today")
+        ) {
+
+            const today =
+                new Date().toDateString();
+
+            speak("Today is " + today);
+
+        }
+
+
+        /* Google */
+
+        else if (
+            cmd.includes("open google")
+        ) {
+
+            speak("Opening Google");
+
+            window.open(
+                "https://www.google.com",
+                "_blank"
+            );
+
+        }
+
+
+        /* YouTube */
+
+        else if (
+            cmd.includes("open youtube")
+        ) {
+
+            speak("Opening YouTube");
+
+            window.open(
+                "https://www.youtube.com",
+                "_blank"
+            );
+
+        }
+
+
+        /* Search */
+
+        else if (
+            cmd.includes("search")
+        ) {
+
+            const search =
+                cmd.replace("search", "")
+                   .replace("ultron", "")
+                   .trim();
+
+            if (search.length > 0) {
+
+                speak(
+                    "Searching for " + search
+                );
+
+                window.open(
+                    "https://www.google.com/search?q=" +
+                    encodeURIComponent(search),
+                    "_blank"
+                );
+
+            } else {
+
+                speak(
+                    "What should I search for?"
+                );
+
+            }
+
+        }
+
+
+        /* YouTube search */
+
+        else if (
+            cmd.includes("youtube")
+        ) {
+
+            const search =
+                cmd.replace("youtube", "")
+                   .replace("ultron", "")
+                   .trim();
+
+            if (search.length > 0) {
+
+                speak(
+                    "Searching YouTube for " +
+                    search
+                );
+
+                window.open(
+                    "https://www.youtube.com/results?search_query=" +
+                    encodeURIComponent(search),
+                    "_blank"
+                );
+
+            }
+
+        }
+
+
+        /* Back */
+
+        else if (
+            cmd.includes("go back") ||
+            cmd.includes("back")
+        ) {
+
+            speak("Going back");
+
+            window.history.back();
+
+        }
+
+
+        /* Forward */
+
+        else if (
+            cmd.includes("go forward") ||
+            cmd.includes("forward")
+        ) {
+
+            speak("Going forward");
+
+            window.history.forward();
+
+        }
+
+
+        /* Stop */
+
+        else if (
+            cmd.includes("stop")
+        ) {
+
+            window.speechSynthesis.cancel();
+
+            statusText.textContent =
+                "SYSTEM READY";
+
+            heardText.textContent =
+                "Speech stopped";
+
+            return;
+
+        }
+
+
+        /* Unknown */
+
+        else {
+
+            speak(
+                "I heard " +
+                command +
+                ". I do not have an action for that command yet."
+            );
+
+        }
+
+
+        setTimeout(function () {
+
+            statusText.textContent =
+                "SYSTEM READY";
+
+        }, 2000);
+
+    }
+
+</script>
+
+</body>
+</html>
